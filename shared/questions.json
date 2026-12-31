@@ -1,0 +1,44 @@
+[
+  {
+    "key": "issue_summary",
+    "label": "Issue summary",
+    "brief_label": "Issue summary",
+    "prompt": "What exactly is the customer reporting?",
+    "help_text": "Capture the main issue in one or two sentences."
+  },
+  {
+    "key": "reference_details",
+    "label": "Reference details",
+    "brief_label": "Reference details",
+    "prompt": "Which order, account, product or transaction is affected?",
+    "help_text": "Any order number, product name or transaction reference."
+  },
+  {
+    "key": "timeline",
+    "label": "Timeline",
+    "brief_label": "Timeline",
+    "prompt": "When did this start, and what has already happened so far?",
+    "help_text": "Include dates, repeated attempts and earlier support contacts."
+  },
+  {
+    "key": "customer_impact",
+    "label": "Customer impact",
+    "brief_label": "Customer impact",
+    "prompt": "How is this affecting the customer right now?",
+    "help_text": "Business impact, blocked work, or how the customer feels."
+  },
+  {
+    "key": "urgency",
+    "label": "Urgency",
+    "brief_label": "Urgency and risk",
+    "prompt": "Is there a deadline, or a risk if this is not solved soon?",
+    "help_text": "Time pressure, a possible cancellation, or a request for a manager."
+  },
+  {
+    "key": "desired_resolution",
+    "label": "Desired resolution",
+    "brief_label": "Desired resolution",
+    "prompt": "What outcome does the customer want?",
+    "help_text": "Refund, replacement, callback, account recovery, a fix, or an update."
+  }
+]

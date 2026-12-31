@@ -1,31 +1,34 @@
+from __future__ import annotations
+
 import os
 from dataclasses import dataclass
 from pathlib import Path
 
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+REPO_DIR = BACKEND_DIR.parent
+SHARED_DIR = REPO_DIR / "shared"
+
 
 @dataclass(frozen=True)
 class Settings:
-    region: str
-    bedrock_model_id: str
-    bedrock_api_key: str
-    cors_origins: list[str]
     tickets_file: Path
+    region: str = "us-east-1"
+    bedrock_model_id: str = "amazon.nova-lite-v1:0"
+    bedrock_api_key: str = ""
+    cors_origins: tuple[str, ...] = ()
+
+
+def _env(name: str, default: str = "") -> str:
+    """An empty value in .env means "not set", so a copied .env.example keeps the defaults."""
+    return os.getenv(name, "").strip() or default
 
 
 def load_settings() -> Settings:
-    base_dir = Path(__file__).resolve().parents[1]
-    tickets_file = Path(os.getenv("TICKETS_FILE", base_dir / "data" / "tickets.json"))
-
-    raw_origins = os.getenv(
-        "CORS_ORIGINS",
-        "http://localhost:4300,http://127.0.0.1:4300,http://localhost:5173,http://127.0.0.1:5173",
-    )
-    cors_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
-
     return Settings(
-        region=os.getenv("AWS_REGION", "us-east-1"),
-        bedrock_model_id=os.getenv("BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0"),
-        bedrock_api_key=os.getenv("AWS_BEDROCK_KEY", ""),
-        cors_origins=cors_origins,
-        tickets_file=tickets_file,
+        tickets_file=Path(_env("TICKETS_FILE", str(BACKEND_DIR / "data" / "tickets.json"))),
+        region=_env("AWS_REGION", Settings.region),
+        bedrock_model_id=_env("BEDROCK_MODEL_ID", Settings.bedrock_model_id),
+        # AWS_BEARER_TOKEN_BEDROCK is the name AWS uses. AWS_BEDROCK_KEY is this project's older name for it.
+        bedrock_api_key=_env("AWS_BEARER_TOKEN_BEDROCK") or _env("AWS_BEDROCK_KEY"),
+        cors_origins=tuple(o.strip() for o in _env("CORS_ORIGINS").split(",") if o.strip()),
     )

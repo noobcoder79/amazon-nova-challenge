@@ -1,81 +1,67 @@
-# 🎙️ Voice Escalation Copilot (Powered by Amazon Nova)
+# Voice Escalation Copilot
 
-> **Amazon Nova Hackathon Submission**
-> Transforming complex support interactions into structured, instantly actionable escalation tickets using **Amazon Nova Sonic** and **Nova Lite**.
+Interviews a support agent with six questions, then drafts and routes the escalation ticket.
 
-## 🌟 The Problem
-Customer support escalations are messy. Disjointed facts, missing context, and lengthy back-and-forth between Tier 1 agents and specialized teams result in SLA breaches and frustrated customers. When agents type out notes manually while talking, critical context is lost.
+[![CI](https://github.com/noobcoder79/amazon-nova-challenge/actions/workflows/ci.yml/badge.svg)](https://github.com/noobcoder79/amazon-nova-challenge/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-4f46e5)](LICENSE)
 
-## 🚀 Our Solution
-**Voice Escalation Copilot** acts as a structured "second pair of ears". Instead of letting the agent freestyle ticket creation, the Copilot (powered by **Nova Sonic**) conducts a rapid, structured 6-question intake interview.
-1. **Intake (Nova Sonic)**: Bidirectional, speech-to-speech interaction asks specific questions (Timeline, Customer Impact, Urgency) and provides contextual acknowledgements.
-2. **Analysis (Nova Lite)**: Consolidates the intake interview into a structured brief. Nova Lite analyzes sentiment, extracts metadata, flags SLA/Churn risks, and determines the optimal routing destination.
-3. **Escalation Queue**: An actionable dashboard where supervisors can instantly review, approve, and act on AI-generated escalation drafts.
+## What it does
 
----
+A support agent passes a difficult case to another team, and details get lost on the way. This Python package asks for them in a fixed order and writes a first draft of the ticket.
 
-## 🏗️ Architecture
+- **Interview.** Six short questions: the issue, the reference, the timeline, the impact, the urgency and the wanted result. An Amazon Nova Lite client can word the follow-up questions. Without one, or when it fails, the scripted questions are used.
+- **Ticket draft.** A rule-based analyser turns the answers into category, desk, priority, escalation level, SLA and churn risk, next actions and a reply. It lists the words that led to each decision.
 
-- **Backend (`/backend`)**: Built with **FastAPI**. Interfaces with the AWS Bedrock Runtime to stream audio via the `BidirectionalStream` API (for Nova Sonic) and calls Nova Lite for structured JSON output.
-- **Frontend (`/frontend`)**: A modern **React** (Vite) application with a beautiful, premium glassmorphic UI, responsive state management, and an integrated Web Speech API for voice dictation.
-- **Local Storage / DB**: Stores ticket data locally in a JSON file for blazing-fast demonstration purposes (`backend/data/tickets.json`).
+It started as an entry for the Amazon Nova hackathon.
 
----
+## Try it
 
-## 🛠️ Getting Started
+You need Python 3.10 or newer. No key is needed.
 
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- AWS Account with Bedrock access to:
-  - `amazon.nova-2-sonic-v1:0`
-  - `amazon.nova-lite-v1:0`
-
-### 1. Environment Setup
-Create a `.env` file in the root of the project with your AWS credentials:
-```env
-AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=your_access_key
-AWS_SECRET_ACCESS_KEY=your_secret_key
-# Or if using temporary credentials:
-AWS_SESSION_TOKEN=your_session_token
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r backend/requirements-dev.txt
+cd backend
+python -c "from app.services.rules import analyze_with_rules as draft; print(draft('The app crashed and they are furious.').model_dump_json(indent=2))"
 ```
 
-### 2. Run the Backend
-```powershell
-# Create and activate virtual environment
-python -m venv venv
-.\venv\Scripts\activate
+## How it works
 
-# Install dependencies
-pip install -r backend/requirements.txt
-
-# Start the FastAPI server
-python -m uvicorn backend.app.api:app --host 0.0.0.0 --port 8000 --reload
+```mermaid
+flowchart LR
+  Q[Six questions] --> B[Case brief]
+  B --> R[Rules in shared/rules.json]
+  R --> D[Ticket draft with reasons]
 ```
-The backend API documentation will be available at `http://localhost:8000/docs`.
 
-### 3. Run the Frontend
-```powershell
-cd frontend
+- **The rules explain themselves.** The category, priority, sentiment and every raised flag list the words behind them. A default, such as medium priority, has none. Whole words count, so "happened" is not an app problem. "No legal threat" does not count as a legal threat, but "if this is not solved they will cancel" does count as a risk.
+- **The place of an answer matters.** The category comes from the issue and the wanted result first, not from an invoice number in the reference. "Today" is a deadline only in the urgency answer.
 
-# Install packages
-npm install
+## Tests
 
-# Start the Vite dev server
-npx vite --port 4300
+From `backend/`, with the virtual environment active:
+
+```bash
+python -m pytest
+ruff check .
 ```
-Open `http://localhost:4300` in your browser.
 
----
+No test needs a network or a key. The 98 tests cover the 28 rule cases in `shared/cases.json`, the interview steps, and the Bedrock request with a fake answer.
 
-## 💡 Key Features of the App
-- **Real-time Sonic Processing**: Uses Bedrock's bidirectional streaming to simulate a live AI copilot interview.
-- **Dynamic Routing & Risk Detection**: AI automatically calculates the correct escalation path, severity level, and flags potential churn.
-- **Fallback Resilience**: Gracefully handles API downtime or missing SDKs with built-in text-fallback mechanisms.
-- **Voice Dictation**: Uses the browser's native speech recognition so agents can speak instead of type.
+After changing a rule, run `python -m tests.golden` in `backend/` and review the difference.
 
----
+## Limits
 
-## 🏆 Hackathon Notes
-We built this project to highlight the specific low-latency, conversational capabilities of **Nova Sonic**, combined with the strict JSON formatting capabilities of **Nova Lite**. The UI is built to look "production-ready" to demonstrate real business utility.
+- **Nova has not been tested against AWS in this version.** The tests use a fake client.
+- **The rules only know English keywords.** They miss anything they have no word for, and they can misread a sentence. A person should check every draft.
+- **There is no speech-to-speech model.** The hackathon version had a Nova Sonic module. It sent the typed answers as text together with silent audio, its output never changed the ticket, and it was removed.
+- **It is a package, not an app.** There is no server and no interface here.
+
+## Credits and licence
+
+Built with [Pydantic](https://pydantic.dev), MIT licensed. Amazon Nova and Amazon Bedrock are services of Amazon Web Services. This project is not connected to or endorsed by Amazon.
+
+The example cases are invented.
+
+[MIT](LICENSE), copyright 2026 [noobcoder](https://github.com/noobcoder79).

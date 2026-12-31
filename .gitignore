@@ -1,35 +1,25 @@
-# Python cache
+# Python
 __pycache__/
 *.pyc
-
-# Virtual environment
-venv/
 .venv/
+venv/
+.pytest_cache/
+.ruff_cache/
 
-# Local env files
+# Secrets
 .env
-*.env
-frontend/.env
-frontend/.env.local
+.env.*
+!.env.example
+
+# Tickets
+backend/data/
 
 # Node
 node_modules/
-frontend/node_modules/
-frontend/dist/
+dist/
 
-# Runtime data
-backend/data/tickets.json
-backend/data/*.tmp
-
-# IDEs
+# Editors and systems
 .vscode/
 .idea/
-
-# Hackathon / Documentation
-devpost_story.md
-
-# OS files
 .DS_Store
 Thumbs.db
-# Local tools and scratch scripts
-tools/

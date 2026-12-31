@@ -1,0 +1,1287 @@
+{
+  "sample: double charge": {
+    "transcript": "Issue summary: The customer was charged twice for the same safety harness order.\nReference details: Order AZ-29841, paid by card.\nTimeline: The order was placed yesterday evening. Both card charges have already gone through.\nCustomer impact: A large amount is blocked on the card and the customer is worried about cash flow.\nUrgency and risk: They want this fixed today and may cancel their account if the refund is delayed.\nDesired resolution: Reverse the duplicate charge and confirm when the refund will arrive.",
+    "result": {
+      "draft": {
+        "title": "Refund request: The customer was charged twice for the same safety harness order.",
+        "summary": "The customer was charged twice for the same safety harness order. Impact: A large amount is blocked on the card and the customer is worried about cash flow. Urgency: They want this fixed today and may cancel their account if the refund is delayed. Wants: Reverse the duplicate charge and confirm when the refund will arrive.",
+        "category": "refund",
+        "priority": "high",
+        "sentiment": "neutral",
+        "route_to": "Refund Desk",
+        "escalation_level": "supervisor",
+        "sla_risk": "high",
+        "churn_risk": "high",
+        "requires_manager_review": true,
+        "refund_requested": true,
+        "customer_impact": "A large amount is blocked on the card and the customer is worried about cash flow.",
+        "resolution_path": "Check the payment records, confirm the duplicate charge, and queue it for refund approval.",
+        "next_actions": [
+          "Send the ticket to Refund Desk",
+          "Check the payment record and refund policy",
+          "Tell the customer when the refund is approved",
+          "Get a supervisor's review before replying"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Refund Desk with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "refund",
+          "matched": [
+            "refund"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "high",
+          "matched": [
+            "blocked"
+          ]
+        },
+        {
+          "field": "refund_requested",
+          "value": "yes",
+          "matched": [
+            "refund",
+            "charged twice",
+            "duplicate charge"
+          ]
+        },
+        {
+          "field": "requires_manager_review",
+          "value": "yes",
+          "matched": [
+            "cancel"
+          ]
+        },
+        {
+          "field": "sla_risk",
+          "value": "high",
+          "matched": [
+            "today"
+          ]
+        },
+        {
+          "field": "churn_risk",
+          "value": "high",
+          "matched": [
+            "cancel their account"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "sample: locked out, with denied risks and an invoice number": {
+    "transcript": "Issue summary: The only administrator is locked out after changing her phone.\nReference details: Workspace Northwind Demo, on the yearly plan, invoice 1042.\nTimeline: It started this morning. She has tried the password reset three times.\nCustomer impact: Nobody can add the new staff, so onboarding is blocked.\nUrgency and risk: The new staff start tomorrow. There is no legal risk and no cancellation threat.\nDesired resolution: Verify her identity and restore access.",
+    "result": {
+      "draft": {
+        "title": "Account access issue: The only administrator is locked out after changing her phone.",
+        "summary": "The only administrator is locked out after changing her phone. Impact: Nobody can add the new staff, so onboarding is blocked. Urgency: The new staff start tomorrow. There is no legal risk and no cancellation threat. Wants: Verify her identity and restore access.",
+        "category": "account",
+        "priority": "high",
+        "sentiment": "neutral",
+        "route_to": "Identity Support",
+        "escalation_level": "specialist",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Nobody can add the new staff, so onboarding is blocked.",
+        "resolution_path": "Verify the customer's identity, then restore access and reset the blocked credentials.",
+        "next_actions": [
+          "Send the ticket to Identity Support",
+          "Verify the customer's identity before changing access",
+          "Confirm that the customer can sign in again"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Identity Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "account",
+          "matched": [
+            "locked out",
+            "locked"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "high",
+          "matched": [
+            "blocked",
+            "locked out"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "sample: outage": {
+    "transcript": "Issue summary: The online shop shows a 500 error at checkout for every visitor.\nReference details: Checkout service, all regions.\nTimeline: It started 40 minutes ago, right after an update. Nothing has been tried yet.\nCustomer impact: It is a full outage. No orders are coming in and the owner is furious.\nUrgency and risk: Every hour costs sales. They need it back immediately.\nDesired resolution: Get checkout working and explain what happened.",
+    "result": {
+      "draft": {
+        "title": "Technical issue: The online shop shows a 500 error at checkout for every visitor.",
+        "summary": "The online shop shows a 500 error at checkout for every visitor. Impact: It is a full outage. No orders are coming in and the owner is furious. Urgency: Every hour costs sales. They need it back immediately. Wants: Get checkout working and explain what happened.",
+        "category": "technical",
+        "priority": "critical",
+        "sentiment": "negative",
+        "route_to": "Technical Support",
+        "escalation_level": "incident",
+        "sla_risk": "high",
+        "churn_risk": "medium",
+        "requires_manager_review": true,
+        "refund_requested": false,
+        "customer_impact": "It is a full outage. No orders are coming in and the owner is furious.",
+        "resolution_path": "Assign an incident owner, tell the affected teams, and agree how often the customer is updated.",
+        "next_actions": [
+          "Send the ticket to Technical Support",
+          "Collect error messages, device and version",
+          "Try to reproduce the problem",
+          "Get a supervisor's review before replying"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Technical Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "technical",
+          "matched": [
+            "error"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "critical",
+          "matched": [
+            "outage"
+          ]
+        },
+        {
+          "field": "sentiment",
+          "value": "negative",
+          "matched": [
+            "furious"
+          ]
+        },
+        {
+          "field": "requires_manager_review",
+          "value": "yes",
+          "matched": [
+            "outage"
+          ]
+        },
+        {
+          "field": "sla_risk",
+          "value": "high",
+          "matched": [
+            "immediately"
+          ]
+        },
+        {
+          "field": "churn_risk",
+          "value": "medium",
+          "matched": [
+            "furious"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "sample: late parcel without urgency": {
+    "transcript": "Issue summary: A parcel is three days late and the tracking page has not changed.\nReference details: Shipment 7731, one desk lamp.\nTimeline: It was due on Monday. This is the first contact.\nCustomer impact: A small inconvenience. The customer was friendly and said thank you.\nUrgency and risk: No rush, they only want to know where it is.\nDesired resolution: A new delivery date.",
+    "result": {
+      "draft": {
+        "title": "Delivery issue: A parcel is three days late and the tracking page has not changed.",
+        "summary": "A parcel is three days late and the tracking page has not changed. Impact: A small inconvenience. The customer was friendly and said thank you. Urgency: No rush, they only want to know where it is. Wants: A new delivery date.",
+        "category": "delivery",
+        "priority": "low",
+        "sentiment": "positive",
+        "route_to": "Logistics Desk",
+        "escalation_level": "none",
+        "sla_risk": "low",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "A small inconvenience. The customer was friendly and said thank you.",
+        "resolution_path": "Check the courier status, confirm a delivery date, and offer a replacement if the item is lost.",
+        "next_actions": [
+          "Send the ticket to Logistics Desk",
+          "Check the tracking status with the courier",
+          "Tell the customer the new delivery date"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Logistics Desk with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "delivery",
+          "matched": [
+            "delivery",
+            "parcel"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "low",
+          "matched": [
+            "no rush"
+          ]
+        },
+        {
+          "field": "sentiment",
+          "value": "positive",
+          "matched": [
+            "thank you"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "'app' inside other words is not an app problem": {
+    "transcript": "Nothing special happened, the customer approved the plan and is happy.",
+    "result": {
+      "draft": {
+        "title": "Support issue: Nothing special happened, the customer approved the plan and is happy.",
+        "summary": "Nothing special happened, the customer approved the plan and is happy.",
+        "category": "other",
+        "priority": "medium",
+        "sentiment": "positive",
+        "route_to": "Customer Care",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Collect the missing details and route the case to the right desk.",
+        "next_actions": [
+          "Send the ticket to Customer Care",
+          "Ask the customer for the missing details",
+          "Move the case to the right desk"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Customer Care with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "sentiment",
+          "value": "positive",
+          "matched": [
+            "happy"
+          ]
+        }
+      ],
+      "warnings": [
+        "No known keyword was found, so this went to Customer Care. Please check the category yourself."
+      ]
+    }
+  },
+  "'late' and 'legal' inside other words do not count": {
+    "transcript": "A related question about the illegally parked van and a translated template.",
+    "result": {
+      "draft": {
+        "title": "Support issue: A related question about the illegally parked van and a translated template.",
+        "summary": "A related question about the illegally parked van and a translated template.",
+        "category": "other",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Customer Care",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Collect the missing details and route the case to the right desk.",
+        "next_actions": [
+          "Send the ticket to Customer Care",
+          "Ask the customer for the missing details",
+          "Move the case to the right desk"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Customer Care with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [],
+      "warnings": [
+        "No known keyword was found, so this went to Customer Care. Please check the category yourself."
+      ]
+    }
+  },
+  "denied risks do not count": {
+    "transcript": "The website is slow. It is not urgent, there is no legal threat and they do not want to cancel.",
+    "result": {
+      "draft": {
+        "title": "Technical issue: The website is slow. It is not urgent, there is no legal threat and they do…",
+        "summary": "The website is slow. It is not urgent, there is no legal threat and they do not want to cancel.",
+        "category": "technical",
+        "priority": "low",
+        "sentiment": "neutral",
+        "route_to": "Technical Support",
+        "escalation_level": "none",
+        "sla_risk": "low",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Reproduce the problem, attach logs, and pass it to product support if it is not solved.",
+        "next_actions": [
+          "Send the ticket to Technical Support",
+          "Collect error messages, device and version",
+          "Try to reproduce the problem"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Technical Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "technical",
+          "matched": [
+            "website"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "low",
+          "matched": [
+            "not urgent"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "a condition is not a denial": {
+    "transcript": "If this is not solved they will cancel the order for the desk.",
+    "result": {
+      "draft": {
+        "title": "Support issue: If this is not solved they will cancel the order for the desk.",
+        "summary": "If this is not solved they will cancel the order for the desk.",
+        "category": "other",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Customer Care",
+        "escalation_level": "supervisor",
+        "sla_risk": "medium",
+        "churn_risk": "medium",
+        "requires_manager_review": true,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Collect the missing details and route the case to the right desk.",
+        "next_actions": [
+          "Send the ticket to Customer Care",
+          "Ask the customer for the missing details",
+          "Move the case to the right desk",
+          "Get a supervisor's review before replying"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Customer Care with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "requires_manager_review",
+          "value": "yes",
+          "matched": [
+            "cancel"
+          ]
+        },
+        {
+          "field": "churn_risk",
+          "value": "medium",
+          "matched": [
+            "cancel"
+          ]
+        }
+      ],
+      "warnings": [
+        "No known keyword was found, so this went to Customer Care. Please check the category yourself."
+      ]
+    }
+  },
+  "a comma ends the denial": {
+    "transcript": "This is not a small bug, legal action was mentioned by the customer.",
+    "result": {
+      "draft": {
+        "title": "Technical issue: This is not a small bug, legal action was mentioned by the customer.",
+        "summary": "This is not a small bug, legal action was mentioned by the customer.",
+        "category": "technical",
+        "priority": "critical",
+        "sentiment": "neutral",
+        "route_to": "Technical Support",
+        "escalation_level": "incident",
+        "sla_risk": "high",
+        "churn_risk": "low",
+        "requires_manager_review": true,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Assign an incident owner, tell the affected teams, and agree how often the customer is updated.",
+        "next_actions": [
+          "Send the ticket to Technical Support",
+          "Collect error messages, device and version",
+          "Try to reproduce the problem",
+          "Get a supervisor's review before replying"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Technical Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "technical",
+          "matched": [
+            "bug"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "critical",
+          "matched": [
+            "legal"
+          ]
+        },
+        {
+          "field": "requires_manager_review",
+          "value": "yes",
+          "matched": [
+            "legal"
+          ]
+        },
+        {
+          "field": "sla_risk",
+          "value": "high",
+          "matched": [
+            "legal"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "'but' ends the denial": {
+    "transcript": "They are not angry but want a supervisor to call about the invoice.",
+    "result": {
+      "draft": {
+        "title": "Billing issue: They are not angry but want a supervisor to call about the invoice.",
+        "summary": "They are not angry but want a supervisor to call about the invoice.",
+        "category": "billing",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Billing Operations",
+        "escalation_level": "supervisor",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": true,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Compare the charge with the invoice or plan, then correct it or explain it.",
+        "next_actions": [
+          "Send the ticket to Billing Operations",
+          "Check the invoice and payment history",
+          "Tell the customer what was found",
+          "Get a supervisor's review before replying"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Billing Operations with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "billing",
+          "matched": [
+            "invoice"
+          ]
+        },
+        {
+          "field": "requires_manager_review",
+          "value": "yes",
+          "matched": [
+            "supervisor"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "not happy is negative": {
+    "transcript": "The customer is not happy with the invoice we sent last week.",
+    "result": {
+      "draft": {
+        "title": "Billing issue: The customer is not happy with the invoice we sent last week.",
+        "summary": "The customer is not happy with the invoice we sent last week.",
+        "category": "billing",
+        "priority": "medium",
+        "sentiment": "negative",
+        "route_to": "Billing Operations",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "medium",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Compare the charge with the invoice or plan, then correct it or explain it.",
+        "next_actions": [
+          "Send the ticket to Billing Operations",
+          "Check the invoice and payment history",
+          "Tell the customer what was found"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Billing Operations with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "billing",
+          "matched": [
+            "invoice"
+          ]
+        },
+        {
+          "field": "sentiment",
+          "value": "negative",
+          "matched": [
+            "not happy"
+          ]
+        },
+        {
+          "field": "churn_risk",
+          "value": "medium",
+          "matched": [
+            "not happy"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "a refused refund goes to delivery": {
+    "transcript": "The parcel is damaged. She does not want a refund, she wants a new one.",
+    "result": {
+      "draft": {
+        "title": "Delivery issue: The parcel is damaged. She does not want a refund, she wants a new one.",
+        "summary": "The parcel is damaged. She does not want a refund, she wants a new one.",
+        "category": "delivery",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Logistics Desk",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Check the courier status, confirm a delivery date, and offer a replacement if the item is lost.",
+        "next_actions": [
+          "Send the ticket to Logistics Desk",
+          "Check the tracking status with the courier",
+          "Tell the customer the new delivery date"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Logistics Desk with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "delivery",
+          "matched": [
+            "parcel"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "a refund that has not come is still a refund": {
+    "transcript": "The money has not been refunded after ten days.",
+    "result": {
+      "draft": {
+        "title": "Refund request: The money has not been refunded after ten days.",
+        "summary": "The money has not been refunded after ten days.",
+        "category": "refund",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Refund Desk",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": true,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Check the payment and the refund policy, then queue the refund for approval.",
+        "next_actions": [
+          "Send the ticket to Refund Desk",
+          "Check the payment record and refund policy",
+          "Tell the customer when the refund is approved"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Refund Desk with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "refund",
+          "matched": [
+            "refunded"
+          ]
+        },
+        {
+          "field": "refund_requested",
+          "value": "yes",
+          "matched": [
+            "refunded"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "no refund yet is a refund request": {
+    "transcript": "There is still no refund and I have not received any money back.",
+    "result": {
+      "draft": {
+        "title": "Refund request: There is still no refund and I have not received any money back.",
+        "summary": "There is still no refund and I have not received any money back.",
+        "category": "refund",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Refund Desk",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": true,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Check the payment and the refund policy, then queue the refund for approval.",
+        "next_actions": [
+          "Send the ticket to Refund Desk",
+          "Check the payment record and refund policy",
+          "Tell the customer when the refund is approved"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Refund Desk with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "refund",
+          "matched": [
+            "refund",
+            "money back"
+          ]
+        },
+        {
+          "field": "refund_requested",
+          "value": "yes",
+          "matched": [
+            "refund",
+            "money back"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "other ways to refuse a refund": {
+    "transcript": "The parcel is broken. They don't need a refund, they want a new lamp instead of a refund.",
+    "result": {
+      "draft": {
+        "title": "Delivery issue: The parcel is broken. They don't need a refund, they want a new lamp instead…",
+        "summary": "The parcel is broken. They don't need a refund, they want a new lamp instead of a refund.",
+        "category": "delivery",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Logistics Desk",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Check the courier status, confirm a delivery date, and offer a replacement if the item is lost.",
+        "next_actions": [
+          "Send the ticket to Logistics Desk",
+          "Check the tracking status with the courier",
+          "Tell the customer the new delivery date"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Logistics Desk with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "delivery",
+          "matched": [
+            "parcel"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "a denied double charge is no refund signal": {
+    "transcript": "The customer was not charged twice, the second line on the invoice is a deposit.",
+    "result": {
+      "draft": {
+        "title": "Billing issue: The customer was not charged twice, the second line on the invoice is a deposit.",
+        "summary": "The customer was not charged twice, the second line on the invoice is a deposit.",
+        "category": "billing",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Billing Operations",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Compare the charge with the invoice or plan, then correct it or explain it.",
+        "next_actions": [
+          "Send the ticket to Billing Operations",
+          "Check the invoice and payment history",
+          "Tell the customer what was found"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Billing Operations with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "billing",
+          "matched": [
+            "charged",
+            "invoice"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "a brief with almost nothing in it": {
+    "transcript": "Issue summary: Bug.\nReference details: Not provided.\nTimeline: Not provided.\nCustomer impact: Not provided.\nUrgency and risk: Not provided.\nDesired resolution: Not provided.",
+    "result": {
+      "draft": {
+        "title": "Technical issue: Bug.",
+        "summary": "Issue summary: Bug. Reference details: Not provided. Timeline: Not provided. Customer impact: Not provided. Urgency and risk: Not provided. Desired resolution: Not provided.",
+        "category": "technical",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Technical Support",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Reproduce the problem, attach logs, and pass it to product support if it is not solved.",
+        "next_actions": [
+          "Send the ticket to Technical Support",
+          "Collect error messages, device and version",
+          "Try to reproduce the problem"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Technical Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "technical",
+          "matched": [
+            "bug"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "charged twice without the word refund": {
+    "transcript": "My card was charged twice for one ticket to the museum.",
+    "result": {
+      "draft": {
+        "title": "Billing issue: My card was charged twice for one ticket to the museum.",
+        "summary": "My card was charged twice for one ticket to the museum.",
+        "category": "billing",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Billing Operations",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": true,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Check the payment records, confirm the duplicate charge, and queue it for refund approval.",
+        "next_actions": [
+          "Send the ticket to Billing Operations",
+          "Check the invoice and payment history",
+          "Tell the customer what was found"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Billing Operations with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "billing",
+          "matched": [
+            "charged"
+          ]
+        },
+        {
+          "field": "refund_requested",
+          "value": "yes",
+          "matched": [
+            "charged twice"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "an account manager is not an account problem": {
+    "transcript": "Our account manager left and we would like to know who the new one is.",
+    "result": {
+      "draft": {
+        "title": "Support issue: Our account manager left and we would like to know who the new one is.",
+        "summary": "Our account manager left and we would like to know who the new one is.",
+        "category": "other",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Customer Care",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Collect the missing details and route the case to the right desk.",
+        "next_actions": [
+          "Send the ticket to Customer Care",
+          "Ask the customer for the missing details",
+          "Move the case to the right desk"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Customer Care with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [],
+      "warnings": [
+        "No known keyword was found, so this went to Customer Care. Please check the category yourself."
+      ]
+    }
+  },
+  "curly apostrophes and capitals": {
+    "transcript": "WE CAN’T LOG IN SINCE THE PASSWORD RESET.",
+    "result": {
+      "draft": {
+        "title": "Account access issue: WE CAN’T LOG IN SINCE THE PASSWORD RESET.",
+        "summary": "WE CAN’T LOG IN SINCE THE PASSWORD RESET.",
+        "category": "account",
+        "priority": "high",
+        "sentiment": "neutral",
+        "route_to": "Identity Support",
+        "escalation_level": "specialist",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Verify the customer's identity, then restore access and reset the blocked credentials.",
+        "next_actions": [
+          "Send the ticket to Identity Support",
+          "Verify the customer's identity before changing access",
+          "Confirm that the customer can sign in again"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Identity Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "account",
+          "matched": [
+            "password",
+            "log in"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "high",
+          "matched": [
+            "can't"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "today in the timeline is not a deadline": {
+    "transcript": "Issue summary: The invoice has a typing mistake.\nTimeline: It was sent today.\nUrgency and risk: None at the moment.",
+    "result": {
+      "draft": {
+        "title": "Billing issue: The invoice has a typing mistake.",
+        "summary": "The invoice has a typing mistake. Urgency: None at the moment.",
+        "category": "billing",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Billing Operations",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Compare the charge with the invoice or plan, then correct it or explain it.",
+        "next_actions": [
+          "Send the ticket to Billing Operations",
+          "Check the invoice and payment history",
+          "Tell the customer what was found"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Billing Operations with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "billing",
+          "matched": [
+            "invoice"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "today in the urgency answer is a deadline": {
+    "transcript": "Issue summary: The invoice has a typing mistake.\nTimeline: It was sent on Monday.\nUrgency and risk: It must be corrected today.",
+    "result": {
+      "draft": {
+        "title": "Billing issue: The invoice has a typing mistake.",
+        "summary": "The invoice has a typing mistake. Urgency: It must be corrected today.",
+        "category": "billing",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Billing Operations",
+        "escalation_level": "none",
+        "sla_risk": "high",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Compare the charge with the invoice or plan, then correct it or explain it.",
+        "next_actions": [
+          "Send the ticket to Billing Operations",
+          "Check the invoice and payment history",
+          "Tell the customer what was found"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Billing Operations with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "billing",
+          "matched": [
+            "invoice"
+          ]
+        },
+        {
+          "field": "sla_risk",
+          "value": "high",
+          "matched": [
+            "today"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "critical goes to incident even for money cases": {
+    "transcript": "The refund is late and a lawyer has written to us about a lawsuit.",
+    "result": {
+      "draft": {
+        "title": "Refund request: The refund is late and a lawyer has written to us about a lawsuit.",
+        "summary": "The refund is late and a lawyer has written to us about a lawsuit.",
+        "category": "refund",
+        "priority": "critical",
+        "sentiment": "neutral",
+        "route_to": "Refund Desk",
+        "escalation_level": "incident",
+        "sla_risk": "high",
+        "churn_risk": "high",
+        "requires_manager_review": true,
+        "refund_requested": true,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Assign an incident owner, tell the affected teams, and agree how often the customer is updated.",
+        "next_actions": [
+          "Send the ticket to Refund Desk",
+          "Check the payment record and refund policy",
+          "Tell the customer when the refund is approved",
+          "Get a supervisor's review before replying"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Refund Desk with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "refund",
+          "matched": [
+            "refund"
+          ]
+        },
+        {
+          "field": "priority",
+          "value": "critical",
+          "matched": [
+            "lawyer",
+            "lawsuit"
+          ]
+        },
+        {
+          "field": "refund_requested",
+          "value": "yes",
+          "matched": [
+            "refund"
+          ]
+        },
+        {
+          "field": "requires_manager_review",
+          "value": "yes",
+          "matched": [
+            "lawyer",
+            "lawsuit"
+          ]
+        },
+        {
+          "field": "sla_risk",
+          "value": "high",
+          "matched": [
+            "lawyer",
+            "lawsuit"
+          ]
+        },
+        {
+          "field": "churn_risk",
+          "value": "high",
+          "matched": [
+            "lawsuit"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "phrases across a line break": {
+    "transcript": "The export is not\n   working and shows an empty file.",
+    "result": {
+      "draft": {
+        "title": "Technical issue: The export is not working and shows an empty file.",
+        "summary": "The export is not working and shows an empty file.",
+        "category": "technical",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Technical Support",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Reproduce the problem, attach logs, and pass it to product support if it is not solved.",
+        "next_actions": [
+          "Send the ticket to Technical Support",
+          "Collect error messages, device and version",
+          "Try to reproduce the problem"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Technical Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "technical",
+          "matched": [
+            "not working"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "one-word answers": {
+    "transcript": "Issue summary: The invoice has a typing mistake.\nReference details: 42.\nTimeline: NA.\nCustomer impact: No.\nUrgency and risk: No.\nDesired resolution: Fix.",
+    "result": {
+      "draft": {
+        "title": "Billing issue: The invoice has a typing mistake.",
+        "summary": "The invoice has a typing mistake. Impact: No. Urgency: No. Wants: Fix.",
+        "category": "billing",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Billing Operations",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Answer given: No.",
+        "resolution_path": "Compare the charge with the invoice or plan, then correct it or explain it.",
+        "next_actions": [
+          "Send the ticket to Billing Operations",
+          "Check the invoice and payment history",
+          "Tell the customer what was found"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Billing Operations with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "billing",
+          "matched": [
+            "invoice"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "Hindi text is reported as not readable": {
+    "transcript": "ग्राहक को दो बार पैसे कटने की शिकायत है।",
+    "result": {
+      "draft": {
+        "title": "Support issue: ग्राहक को दो बार पैसे कटने की शिकायत है।",
+        "summary": "ग्राहक को दो बार पैसे कटने की शिकायत है।",
+        "category": "other",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Customer Care",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Collect the missing details and route the case to the right desk.",
+        "next_actions": [
+          "Send the ticket to Customer Care",
+          "Ask the customer for the missing details",
+          "Move the case to the right desk"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Customer Care with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [],
+      "warnings": [
+        "The rule-based analyser only reads English keywords. Please check every field yourself."
+      ]
+    }
+  },
+  "long text with characters outside the basic plane is cut at a word": {
+    "transcript": "The app shows 🚀🚀🚀🚀🚀 🚀🚀🚀 instead of the menu, and this sentence goes on so that the title has to be cut somewhere in the middle.",
+    "result": {
+      "draft": {
+        "title": "Technical issue: The app shows 🚀🚀🚀🚀🚀 🚀🚀🚀 instead of the menu, and this sentence goes on so that…",
+        "summary": "The app shows 🚀🚀🚀🚀🚀 🚀🚀🚀 instead of the menu, and this sentence goes on so that the title has to be cut somewhere in the middle.",
+        "category": "technical",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Technical Support",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Reproduce the problem, attach logs, and pass it to product support if it is not solved.",
+        "next_actions": [
+          "Send the ticket to Technical Support",
+          "Collect error messages, device and version",
+          "Try to reproduce the problem"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Technical Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "technical",
+          "matched": [
+            "app"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "one very long word is cut": {
+    "transcript": "Errorcodeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "result": {
+      "draft": {
+        "title": "Technical issue: Errorcodeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+        "summary": "Errorcodeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "category": "technical",
+        "priority": "medium",
+        "sentiment": "neutral",
+        "route_to": "Technical Support",
+        "escalation_level": "none",
+        "sla_risk": "medium",
+        "churn_risk": "low",
+        "requires_manager_review": false,
+        "refund_requested": false,
+        "customer_impact": "Not stated. Ask the customer how this affects them.",
+        "resolution_path": "Reproduce the problem, attach logs, and pass it to product support if it is not solved.",
+        "next_actions": [
+          "Send the ticket to Technical Support",
+          "Collect error messages, device and version",
+          "Try to reproduce the problem"
+        ],
+        "suggested_reply": "Thank you for explaining this. I have passed your case to Technical Support with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+      },
+      "source": "rules",
+      "confidence": null,
+      "signals": [
+        {
+          "field": "category",
+          "value": "technical",
+          "matched": [
+            "errorcodeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

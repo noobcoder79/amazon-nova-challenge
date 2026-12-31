@@ -1,0 +1,95 @@
+{
+  "negation_words": ["no", "not", "without", "never", "nor", "isn't", "wasn't", "don't", "doesn't", "didn't", "won't", "hasn't", "haven't"],
+  "condition_words": ["if", "unless", "otherwise"],
+  "ignore_phrases": [
+    "account manager*",
+    "project manager*",
+    "password manager*",
+    "product manager*",
+    "not want a refund",
+    "don't want a refund",
+    "doesn't want a refund",
+    "not want any refund",
+    "not want the refund",
+    "not need a refund",
+    "don't need a refund",
+    "doesn't need a refund",
+    "not interested in a refund",
+    "not looking for a refund",
+    "instead of a refund",
+    "rather than a refund",
+    "no refund needed",
+    "not asking for a refund",
+    "critical illness"
+  ],
+  "category": [
+    { "value": "refund", "words": ["refund*", "money back"] },
+    { "value": "billing", "words": ["charge", "charged", "charges", "overcharged", "payment*", "invoice*", "billing", "billed"] },
+    { "value": "delivery", "words": ["delivery", "deliveries", "deliver", "delivered", "courier*", "shipment*", "shipping", "shipped", "package*", "parcel*", "not arrived", "never arrived", "arrived late"] },
+    { "value": "account", "words": ["password*", "login", "log in", "logged out", "sign in", "locked out", "locked", "two-factor"] },
+    { "value": "technical", "words": ["error*", "bug", "bugs", "crash*", "outage*", "app", "website", "not working", "doesn't work", "is down", "not loading", "won't load"] },
+    { "value": "account", "words": ["account*"] }
+  ],
+  "priority": {
+    "critical": ["legal", "lawyer*", "lawsuit*", "sue us", "will sue", "to sue", "suing", "outage*", "critical", "data breach", "security breach", "payment failed repeatedly"],
+    "high": ["urgent*", "immediately", "cannot", "can't", "unable to", "blocked", "locked out", "asap", "right away", "deadline*"],
+    "low": ["no rush", "not urgent", "low priority", "when convenient", "just a question", "feature request*"]
+  },
+  "sentiment": {
+    "negative": ["angry", "frustrated", "frustrating", "upset", "terrible", "worst", "unhappy", "not happy", "furious", "disappointed", "annoyed", "fed up", "unacceptable", "bad service"],
+    "positive": ["thanks", "thank you", "great", "happy", "pleased", "satisfied"]
+  },
+  "refund": ["refund*", "money back"],
+  "duplicate_charge": ["charged twice", "double charge*", "duplicate charge*"],
+  "manager_review": ["supervisor*", "manager*", "complaint*", "cancel*", "legal", "lawyer*", "lawsuit*"],
+  "sla_high": ["today", "tonight", "1 hour", "one hour", "within the hour", "end of day", "by tomorrow", "immediately", "asap", "right away"],
+  "churn": {
+    "high": ["cancel account", "cancel my account", "cancel the account", "cancel their account", "close account", "close my account", "close the account", "close their account", "lawsuit*", "sue us", "will sue", "to sue", "suing", "fraud*"],
+    "medium": ["cancel*", "switch to", "switching to", "switch provider*", "never again", "bad service", "competitor*"]
+  },
+  "desks": {
+    "billing": "Billing Operations",
+    "delivery": "Logistics Desk",
+    "account": "Identity Support",
+    "technical": "Technical Support",
+    "refund": "Refund Desk",
+    "other": "Customer Care"
+  },
+  "title_prefix": {
+    "billing": "Billing issue",
+    "delivery": "Delivery issue",
+    "account": "Account access issue",
+    "technical": "Technical issue",
+    "refund": "Refund request",
+    "other": "Support issue"
+  },
+  "resolution_path": {
+    "incident": "Assign an incident owner, tell the affected teams, and agree how often the customer is updated.",
+    "duplicate_charge": "Check the payment records, confirm the duplicate charge, and queue it for refund approval.",
+    "refund": "Check the payment and the refund policy, then queue the refund for approval.",
+    "billing": "Compare the charge with the invoice or plan, then correct it or explain it.",
+    "delivery": "Check the courier status, confirm a delivery date, and offer a replacement if the item is lost.",
+    "account": "Verify the customer's identity, then restore access and reset the blocked credentials.",
+    "technical": "Reproduce the problem, attach logs, and pass it to product support if it is not solved.",
+    "other": "Collect the missing details and route the case to the right desk."
+  },
+  "next_actions": {
+    "billing": ["Check the invoice and payment history", "Tell the customer what was found"],
+    "delivery": ["Check the tracking status with the courier", "Tell the customer the new delivery date"],
+    "account": ["Verify the customer's identity before changing access", "Confirm that the customer can sign in again"],
+    "technical": ["Collect error messages, device and version", "Try to reproduce the problem"],
+    "refund": ["Check the payment record and refund policy", "Tell the customer when the refund is approved"],
+    "other": ["Ask the customer for the missing details", "Move the case to the right desk"]
+  },
+  "text": {
+    "send_to": "Send the ticket to {desk}",
+    "manager_action": "Get a supervisor's review before replying",
+    "impact_short": "Answer given: {answer}",
+    "impact_missing": "Not stated. Ask the customer how this affects them.",
+    "reply": "Thank you for explaining this. I have passed your case to {desk} with the details you gave me, so you do not have to repeat them. They will contact you about the next step."
+  },
+  "warnings": {
+    "no_match": "No known keyword was found, so this went to {desk}. Please check the category yourself.",
+    "not_english": "The rule-based analyser only reads English keywords. Please check every field yourself."
+  }
+}

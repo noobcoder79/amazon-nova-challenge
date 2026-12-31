@@ -1,0 +1,50 @@
+[
+  {
+    "id": "double-charge",
+    "label": "Charged twice",
+    "answers": {
+      "issue_summary": "The customer was charged twice for the same safety harness order.",
+      "reference_details": "Order AZ-29841, paid by card.",
+      "timeline": "The order was placed yesterday evening. Both card charges have already gone through.",
+      "customer_impact": "A large amount is blocked on the card and the customer is worried about cash flow.",
+      "urgency": "They want this fixed today and may cancel their account if the refund is delayed.",
+      "desired_resolution": "Reverse the duplicate charge and confirm when the refund will arrive."
+    }
+  },
+  {
+    "id": "locked-out",
+    "label": "Admin locked out",
+    "answers": {
+      "issue_summary": "The only administrator is locked out after changing her phone.",
+      "reference_details": "Workspace Northwind Demo, on the yearly plan, invoice 1042.",
+      "timeline": "It started this morning. She has tried the password reset three times.",
+      "customer_impact": "Nobody can add the new staff, so onboarding is blocked.",
+      "urgency": "The new staff start tomorrow. There is no legal risk and no cancellation threat.",
+      "desired_resolution": "Verify her identity and restore access."
+    }
+  },
+  {
+    "id": "outage",
+    "label": "Shop outage",
+    "answers": {
+      "issue_summary": "The online shop shows a 500 error at checkout for every visitor.",
+      "reference_details": "Checkout service, all regions.",
+      "timeline": "It started 40 minutes ago, right after an update. Nothing has been tried yet.",
+      "customer_impact": "It is a full outage. No orders are coming in and the owner is furious.",
+      "urgency": "Every hour costs sales. They need it back immediately.",
+      "desired_resolution": "Get checkout working and explain what happened."
+    }
+  },
+  {
+    "id": "late-parcel",
+    "label": "Late parcel, no rush",
+    "answers": {
+      "issue_summary": "A parcel is three days late and the tracking page has not changed.",
+      "reference_details": "Shipment 7731, one desk lamp.",
+      "timeline": "It was due on Monday. This is the first contact.",
+      "customer_impact": "A small inconvenience. The customer was friendly and said thank you.",
+      "urgency": "No rush, they only want to know where it is.",
+      "desired_resolution": "A new delivery date."
+    }
+  }
+]
