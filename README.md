@@ -36,6 +36,8 @@ Copy `.env.example` to `.env`, put a Bedrock API key in `AWS_BEARER_TOKEN_BEDROC
 
 ## How it works
 
+- **One set of rules, two languages.** Questions, keywords and texts are in `shared/`. The Python analyser and the TypeScript library in `frontend/src/lib` read the same files. Both are tested against `shared/golden.json`, so they must give the same draft, word for word.
+
 ```mermaid
 flowchart LR
   C[Client] --> API[FastAPI]
@@ -53,20 +55,30 @@ flowchart LR
 
 ## Tests
 
-From `backend/`, with the virtual environment active:
-
 ```bash
+# API and rules, from backend/ with the virtual environment active
 pip install -r requirements-dev.txt
 python -m pytest
 ruff check .
+
+# TypeScript library, from frontend/
+npm install
+npm test
+npm run lint
 ```
 
-No test needs a network or a key. The 136 tests cover the 28 rule cases in `shared/cases.json`, the interview steps, the ticket file (damaged files, parallel writes), the Bedrock request, and the API with a fake Bedrock client.
+The TypeScript library needs Node 22.22.2 or a later 22, 24.15 or a later 24, or 26 and newer.
+
+No test needs a network or a key.
+
+- **136 Python tests** cover the 28 rule cases in `shared/cases.json`, the interview steps, the ticket file (damaged files, parallel writes), the Bedrock request, and the API with a fake Bedrock client.
+- **63 TypeScript tests** cover the same 28 rule cases against the same expected results, the interview steps, tickets in local storage, and API errors.
 
 After changing a rule, run `python -m tests.golden` in `backend/` and review the difference.
 
 ## Limits
 
+- **There is no interface.** `frontend/` holds the logic for a browser and its tests.
 - **Nova has not been tested against AWS in this version.** The tests use a fake client.
 - **The rules only know English keywords.** They miss anything they have no word for, and they can misread a sentence. A person should check every draft.
 - **There is no speech-to-speech model.** The hackathon version had a Nova Sonic module. It sent the typed answers as text together with silent audio, its output never changed the ticket, and it was removed.
@@ -75,7 +87,7 @@ After changing a rule, run `python -m tests.golden` in `backend/` and review the
 
 ## Credits and licence
 
-Built with [FastAPI](https://fastapi.tiangolo.com) and [Pydantic](https://pydantic.dev), both MIT licensed. Amazon Nova and Amazon Bedrock are services of Amazon Web Services. This project is not connected to or endorsed by Amazon.
+Built with [FastAPI](https://fastapi.tiangolo.com), [Pydantic](https://pydantic.dev) and [Vite](https://vite.dev), all MIT licensed. Amazon Nova and Amazon Bedrock are services of Amazon Web Services. This project is not connected to or endorsed by Amazon.
 
 The example cases are invented.
 
